@@ -69,7 +69,7 @@ def order_detail(request, pk):
         return Response({
             'error': 'Access denied'
         }, status=status.HTTP_403_FORBIDDEN)
-    elif request.user.role == 'SHOPKEEPER' and order.shop.owner != request.user:
+    elif request.user.role == 'SHOPKEEPER':
         return Response({
             'error': 'Access denied'
         }, status=status.HTTP_403_FORBIDDEN)

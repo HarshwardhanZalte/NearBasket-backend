@@ -106,7 +106,7 @@ class UpdateOrderStatusSerializer(serializers.ModelSerializer):
                         raise serializers.ValidationError(
                             f"Not enough stock for {product.name}"
                         )
-                    product.stock -= item.quantity
+                    product.stock += item.quantity
                     product.save()
         
         # If order is being rejected after acceptance, restore stock
@@ -114,7 +114,7 @@ class UpdateOrderStatusSerializer(serializers.ModelSerializer):
             with transaction.atomic():
                 for item in instance.order_items.all():
                     product = item.product
-                    product.stock += item.quantity
+                    product.stock -= item.quantity
                     product.save()
         
         instance.status = new_status
